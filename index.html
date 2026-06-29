@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Ultra Glassmorphism Form</title>
+    <link rel="stylesheet" href="rana-singh">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #050508;
+            position: relative;
+        }
+
+        /* Orqa fondagi BMW rasmi */
+        .bg-bmw {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+           background: url('https://images.pexels.com/photos/14105593/pexels-photo-14105593.jpeg') no-repeat center center/cover;
+            opacity: 0.5;
+            filter: contrast(110%) brightness(75%);
+            z-index: 1;
+            transition: transform 0.2s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+
+        /* Sichqoncha ketidan yuruvchi rangli neon */
+        .cursor-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.6) 0%, rgba(255, 0, 128, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            mix-blend-mode: screen;
+        }
+
+        /* Ultra Xira Shisha Konteyner */
+        .glass-container {
+            position: relative;
+            width: 460px;
+            padding: 40px;
+            /* Shaffoflik kamaytirildi, blur kuchi maksimal oshirildi */
+            background: rgba(255, 255, 255, 0.02); 
+            -webkit-backdrop-filter: blur(35px) saturate(150%);
+            backdrop-filter: blur(35px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+            z-index: 3;
+        }
+
+        .glass-container h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-group.full-width {
+            grid-column: span 2;
+        }
+
+        .input-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* O'ta xira (shaffof) input va selectlar */
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.03); /* Orqa fon deyarli ko'rinmas */
+            backdrop-filter: blur(10px); /* Kiritish katakchalarining o'zi ham ichki blurga ega */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            outline: none;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* Aktiv holatdagi inputlar */
+        .input-group input:focus, .input-group select:focus {
+            border-color: #0066ff;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .input-group select option {
+            background: #0f1015;
+            color: #fff;
+        }
+
+        /* Neon chiroqli tugma */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #0052d4, #4364f7, #0066ff);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-bmw" id="bmwBg"></div>
+    <div class="cursor-glow" id="glow"></div>
+
+    <div class="glass-container">
+        <h2>BMW Ro'yxatdan o'tish</h2>
+        <form onsubmit="event.preventDefault(); alert('Ma\'lumotlar qabul qilindi!');" class="input-row">
+            
+            <div class="input-group">
+                <label>Ism</label>
+                <input type="text" placeholder="Ismingiz" required>
+            </div>
+
+            <div class="input-group">
+                <label>Familiya</label>
+                <input type="text" placeholder="Familiyangiz" required>
+            </div>
+
+            <div class="input-group full-width">
+                <label>Telefon raqam</label>
+                <input type="tel" placeholder="+998 (XX) XXX-XX-XX" required>
+            </div>
+
+            <div class="input-group">
+                <label>Davlat</label>
+                <input type="text" value="O'zbekiston" required>
+            </div>
+
+            <div class="input-group">
+                <label>Viloyat</label>
+                <select required>
+                    <option value="" disabled selected>Tanlang</option>
+                    <option value="toshkent">Toshkent</option>
+                    <option value="andijon">Andijon</option>
+                    <option value="fargona">Farg'ona</option>
+                    <option value="namangan">Namangan</option>
+                    <option value="samarqand">Samarqand</option>
+                    <option value="buxoro">Buxoro</option>
+                    <option value="xorazm">Xorazm</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn full-width">Yuborish</button>
+        </form>
+    </div>
+
+    <script>
+        const glow = document.getElementById('glow');
+        const bmwBg = document.getElementById('bmwBg');
+        
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+            
+            const hue = (e.clientX / window.innerWidth) * 360;
+            glow.style.background = `radial-gradient(circle, hsla(${hue}, 100%, 50%, 0.6) 0%, hsla(${hue + 60}, 100%, 50%, 0) 70%)`;
+            
+            // Yumshoq parallax harakati
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            bmwBg.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.02)`;
+        });
+    </script>
+</body>
+</html>
+
